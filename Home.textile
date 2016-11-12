@@ -1,0 +1,30 @@
+Django with Celery as Task Processor and Rabbitmq as Message Queue
+
+Required:
+Django : 1.10.3
+Python : 2.7.6
+
+Run the following commands:
+
+apt-get update
+apt-get install rabbitmq-server
+#Change "admin", "password" and "vhost" to whatever you want.
+sudo rabbitmqctl add_user admin password
+sudo rabbitmqctl add_vhost vhost
+sudo rabbitmqctl set_permissions -p vhost admin ".*" ".*" ".*"
+sudo rabbitmqctl restart
+#Changes to be made in celeryapp.py and tasks.py. Change the 'broker' according to the configuration
+
+apt-get install python-pippip install celery
+apt-get install django
+
+#run the Celery worker process at root of the project
+celery -A djangoproject worker -l info
+#If all works fine, all the tasks status will be displayed here
+
+#run django server
+python manage.py runserver
+
+#Go to 127.0.0.1/index/. An email will be sent to surajn222@gmail.com
+
+#Celery tasks can be edited in tasks.py file
